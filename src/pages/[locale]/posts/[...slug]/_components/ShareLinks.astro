@@ -1,6 +1,6 @@
 ---
-import IconLink from '@/assets/icons/IconLink.svg';
-import IconCheck from '@/assets/icons/IconCheck.svg';
+import Button from '@luztech-development/ui/astro/Button';
+import FluentIcon from '@luztech-development/ui/astro/Icon';
 import LinkButton from '@/components/LinkButton.astro';
 import { tplStr, useTranslations } from '@/i18n';
 import config from '@/config';
@@ -35,23 +35,23 @@ const items = await Promise.all(
 <div class="flex flex-none flex-col items-center justify-center gap-2 md:items-start">
   <span class="italic">{t.post.sharePostIntro}</span>
   <div class="flex flex-wrap items-center justify-center gap-2 md:justify-start">
-    <button
+    <Button
       type="button"
-      class:list={[
-        'share-copy-link focus-outline inline-flex items-center gap-2 rounded-full',
-        'border-accent/40 bg-accent/10 border px-3 py-1.5 text-sm font-medium',
-        'text-accent hover:bg-accent/20 hover:border-accent',
-        'transition-colors'
-      ]}
+      class="share-copy-link"
+      appearance="outline"
       data-page-url={pageUrl.toString()}
       data-label-copy={t.post.copyLink}
       data-label-success={t.post.copyLinkSuccess}
       aria-label={t.post.copyLink}
     >
-      <IconLink class="share-copy-icon size-4 shrink-0" />
-      <IconCheck class="share-copy-check hidden size-4 shrink-0" />
+      <span class="share-copy-icon size-4 shrink-0">
+        <FluentIcon name="copy" size={16} />
+      </span>
+      <span class="share-copy-check hidden size-4 shrink-0">
+        <FluentIcon name="checkmark" size={16} />
+      </span>
       <span class="share-copy-label">{t.post.copyLink}</span>
-    </button>
+    </Button>
     {items.map(({ url, title, Icon }) =>
       Icon ? (
         <LinkButton
@@ -79,8 +79,8 @@ const items = await Promise.all(
       btn.dataset.wired = 'true';
 
       const label = btn.querySelector<HTMLSpanElement>('.share-copy-label');
-      const icon = btn.querySelector<SVGElement>('.share-copy-icon');
-      const check = btn.querySelector<SVGElement>('.share-copy-check');
+      const icon = btn.querySelector<HTMLSpanElement>('.share-copy-icon');
+      const check = btn.querySelector<HTMLSpanElement>('.share-copy-check');
       const copyText = btn.dataset.labelCopy ?? 'Copy link';
       const successText = btn.dataset.labelSuccess ?? 'Link copied!';
 

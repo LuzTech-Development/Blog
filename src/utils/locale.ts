@@ -1,30 +1,18 @@
-/**
- * Central i18n helpers used across pages, components, and content utilities.
- *
- * Keep this in sync with the `i18n.locales` entry in `astro.config.ts`.
- * There is no server-side runtime in this project — locale detection happens
- * client-side in the root landing page (see `src/pages/index.astro`).
- *
- * URL path vs. canonical (BCP-47) code:
- *   • Canonical:   "en-US", "pt-BR" (used for <html lang>, hreflang, storage, content folders)
- *   • URL path:    "en-us", "pt-br" (Astro lowercases URL segments — see astro.config.ts)
- */
+import {
+  localizedPath,
+  parseLocale,
+  resolveLocale as resolve,
+  routeLocale
+} from '@luztech-development/ui/i18n';
+import { staticPaths } from '@luztech-development/ui/i18n/astro';
+import { languages } from '../../locale.config';
 
-export const LOCALES = ['en-US', 'pt-BR'] as const;
+export const LOCALES = languages.locales;
 export type Locale = (typeof LOCALES)[number];
-
-export const DEFAULT_LOCALE: Locale = 'en-US';
-
-/** Lowercased URL segment used in generated links. */
-export const LOCALE_URL_PATH: Record<Locale, string> = {
-  'en-US': 'en-us',
-  'pt-BR': 'pt-br'
-};
-
-/** Reverse lookup from URL segment back to canonical code. */
-const URL_PATH_TO_LOCALE = Object.fromEntries(
-  Object.entries(LOCALE_URL_PATH).map(([code, path]) => [path, code as Locale])
-) as Record<string, Locale>;
+export const DEFAULT_LOCALE = languages.defaultLocale;
+export const LOCALE_URL_PATH = Object.fromEntries(
+  LOCALES.map(locale => [locale, locale.toLowerCase()])
+) as Record<Locale, string>;
 
 /** Human-readable label shown in the language switcher. */
 export const LOCALE_LABELS: Record<Locale, string> = {
@@ -38,121 +26,36 @@ export const LOCALE_SHORT_LABELS: Record<Locale, string> = {
   'pt-BR': 'PT'
 };
 
-/** localStorage key used to persist an explicit user choice. */
-export const LOCALE_STORAGE_KEY = 'preferred-locale';
-
-/**
- * Shared client-side locale detector, embedded as an inline script by the
- * root landing page, the root 404 page, and the root RSS redirect. It maps a
- * BCP-47 tag (or a stored preference) to the lowercase URL path segment,
- * collapsing `pt-*` → `pt-br` and `en-*` → `en-us`, falling back to `en-us`.
- *
- * The returned string is a self-contained IIFE that reads `localStorage` and
- * `navigator.languages` and calls `location.replace` with the resolved path
- * plus the given `suffix` (e.g. `''`, `'404/'`, `'rss.xml'`). It is
- * intentionally dependency-free so it can be inlined verbatim.
- */
-export function buildLocaleDetectorScript(suffix: string): string {
-  const localeToPath = JSON.stringify(LOCALE_URL_PATH);
-  const defaultPath = JSON.stringify(
-    `/${LOCALE_URL_PATH[DEFAULT_LOCALE]}/${suffix}`
-  );
-  return `(function () {
-  try {
-    var localeToPath = ${localeToPath};
-    var stored = null;
-    try { stored = localStorage.getItem(${JSON.stringify(
-      LOCALE_STORAGE_KEY
-    )}); } catch (_) {}
-    function pick(tag) {
-      if (!tag) return null;
-      if (localeToPath[tag]) return localeToPath[tag];
-      var lower = tag.toLowerCase();
-      if (lower.indexOf('pt') === 0) return 'pt-br';
-      if (lower.indexOf('en') === 0) return 'en-us';
-      return null;
-    }
-    var target = pick(stored);
-    if (!target) {
-      var candidates =
-        (navigator.languages && navigator.languages.length
-          ? navigator.languages
-          : [navigator.language]) || [];
-      for (var i = 0; i < candidates.length; i++) {
-        target = pick(candidates[i]);
-        if (target) break;
-      }
-    }
-    if (!target) target = 'en-us';
-    location.replace('/' + target + '/' + ${JSON.stringify(suffix)});
-  } catch (_) {
-    location.replace(${defaultPath});
-  }
-})();`;
-}
-
 export function isLocale(value: string | undefined | null): value is Locale {
   return !!value && (LOCALES as readonly string[]).includes(value);
 }
 
-/**
- * Coerce a value into a supported locale, falling back to the default.
- * Any `pt-*` variant collapses to `pt-BR`. Everything else falls back
- * to `en-US`.
- */
 export function resolveLocale(value: string | undefined | null): Locale {
-  if (isLocale(value)) return value;
-  if (value && URL_PATH_TO_LOCALE[value.toLowerCase()]) {
-    return URL_PATH_TO_LOCALE[value.toLowerCase()];
-  }
-  if (value && value.toLowerCase().startsWith('pt')) return 'pt-BR';
-  if (value && value.toLowerCase().startsWith('en')) return 'en-US';
-  return DEFAULT_LOCALE;
+  return resolve(languages, { languages: value ? [value] : [] });
 }
 
-/** Convert canonical locale code to the lowercase URL path segment. */
 export function localeToPath(locale: Locale): string {
   return LOCALE_URL_PATH[locale];
 }
 
-/**
- * Swap the locale prefix on a root-relative pathname.
- * If the path has no locale prefix, prepends the target locale.
- * Always writes the lowercase URL path form.
- */
 export function swapLocaleInPath(pathname: string, target: Locale): string {
-  const targetPath = localeToPath(target);
-  const match = pathname.match(/^\/([^/]+)(\/.*)?$/);
-  if (!match) return `/${targetPath}/`;
-  const [, first, rest = '/'] = match;
-  const knownFirst = URL_PATH_TO_LOCALE[first?.toLowerCase() ?? ''];
-  if (knownFirst) return `/${targetPath}${rest || '/'}`;
-  return `/${targetPath}${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
-}
-
-/**
- * Convenience helper for pages that don't have other dynamic params:
- * emits `[{ params: { locale: "en-us" } }, { params: { locale: "pt-br" } }]`.
- */
-export function getStaticLocalePaths() {
-  return LOCALES.map(locale => ({ params: { locale: localeToPath(locale) } }));
-}
-
-/**
- * Validate & coerce the `locale` route param.
- * Accepts either the URL-path form (`en-us`) or the canonical code (`en-US`)
- * and always returns the canonical `Locale`.
- */
-export function assertLocaleParam(value: string | undefined): Locale {
-  const canonical =
-    (value && URL_PATH_TO_LOCALE[value.toLowerCase()]) ||
-    (isLocale(value) ? value : undefined);
-  if (canonical) return canonical;
-  throw new Error(
-    `Unsupported locale route param: "${value}". Expected one of: ${LOCALES.map(
-      l => `${l} / ${localeToPath(l)}`
-    ).join(', ')}.`
+  const existing = routeLocale(pathname, languages);
+  const slug = existing ? pathname.slice(existing.length + 1) || '/' : pathname;
+  return localizedPath(
+    { ...languages, trailingSlash: slug.endsWith('/') },
+    target,
+    slug
   );
+}
+
+export function getStaticLocalePaths() {
+  return staticPaths(languages);
+}
+
+export function assertLocaleParam(value: string | undefined): Locale {
+  const canonical = parseLocale(value, languages.locales);
+  if (canonical) return canonical;
+  throw new Error('Unsupported locale route param: ' + value);
 }
 
 /**

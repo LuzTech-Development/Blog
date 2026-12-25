@@ -12,13 +12,7 @@
  * right variant without depending on this JS-based redirect.
  */
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { getAssetPath } from '@/utils/withBase';
-import {
-  LOCALES,
-  LOCALE_LABELS,
-  DEFAULT_LOCALE,
-  buildLocaleDetectorScript
-} from '@/utils/locale';
+import { LOCALES, LOCALE_LABELS, DEFAULT_LOCALE } from '@/utils/locale';
 import config from '@/config';
 
 const alternates = LOCALES.map(locale => ({
@@ -27,7 +21,6 @@ const alternates = LOCALES.map(locale => ({
   label: LOCALE_LABELS[locale]
 }));
 const defaultTarget = getRelativeLocaleUrl(DEFAULT_LOCALE, '');
-const detectorScript = buildLocaleDetectorScript('');
 ---
 
 <!doctype html>
@@ -37,7 +30,6 @@ const detectorScript = buildLocaleDetectorScript('');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{config.site.title}</title>
-    <link rel="icon" type="image/svg+xml" href={getAssetPath('favicon.svg')} />
     <link rel="canonical" href={new URL('/', Astro.site ?? Astro.url).href} />
     {alternates.map(alt => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
@@ -47,11 +39,21 @@ const detectorScript = buildLocaleDetectorScript('');
       hreflang="x-default"
       href={new URL(defaultTarget, Astro.site ?? Astro.url).href}
     />
-    <meta http-equiv="refresh" content={`0; url=${defaultTarget}`} />
-    <script is:inline define:vars={{ detectorScript }}>
-      // @ts-nocheck
-      // eslint-disable-next-line no-eval -- executes a server-built inline IIFE for locale detection
-      eval(detectorScript);
+    <noscript>
+      <meta http-equiv="refresh" content={`0; url=${defaultTarget}`} />
+    </noscript>
+    <script>
+      import {
+        browserLocale,
+        localizedPath
+      } from '@luztech-development/ui/i18n';
+      import { languages } from '../../locale.config';
+      const path = new URLSearchParams(location.search).has('feed')
+        ? '/rss.xml'
+        : '/';
+      location.replace(
+        localizedPath(languages, browserLocale(languages), path)
+      );
     </script>
   </head>
   <body>

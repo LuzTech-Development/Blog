@@ -1,7 +1,8 @@
 import { defineConfig, envField, svgoOptimizer } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
-import sitemap from '@astrojs/sitemap';
+import { luztech } from '@luztech-development/ui-build/astro';
+import site from './site.config';
 import { unified } from '@astrojs/markdown-remark';
 import remarkToc from 'remark-toc';
 import remarkCollapse from 'remark-collapse';
@@ -31,21 +32,7 @@ const tocHeadingRegex = new RegExp(`^(${tocHeadingSource})$`, 'i');
 
 export default defineConfig({
   site: config.site.url,
-  integrations: [
-    mdx(),
-    sitemap({
-      i18n: {
-        defaultLocale: 'en-us',
-        locales: {
-          'en-us': 'en-US',
-          'pt-br': 'pt-BR'
-        }
-      },
-      filter: page =>
-        config.features?.showArchives !== false ||
-        !/\/(en-us|pt-br)\/archives\/?$/.test(page)
-    })
-  ],
+  integrations: [mdx(), luztech(site)],
   i18n: {
     locales: [
       { path: 'en-us', codes: ['en-US', 'en'] },

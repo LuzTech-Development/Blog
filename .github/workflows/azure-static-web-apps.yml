@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -12,6 +14,7 @@ concurrency:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   build_and_deploy:
@@ -32,9 +35,16 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@luztech-development'
 
       - name: Install dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN || github.token }}
         run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm exec vp test run
 
       # `pnpm run build` runs astro check + astro build + pagefind indexing,
       # so `dist/` already contains the fully populated site (including
@@ -43,7 +53,13 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Verify UI on the generated site
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium
+          pnpm verify:ui
+
       - name: Deploy
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
         with:

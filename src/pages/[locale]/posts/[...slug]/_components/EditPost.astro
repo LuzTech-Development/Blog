@@ -1,6 +1,6 @@
 ---
+import FluentIcon from '@luztech-development/ui/astro/Icon';
 import type { CollectionEntry } from 'astro:content';
-import IconEdit from '@/assets/icons/IconEdit.svg';
 import { useTranslations } from '@/i18n';
 import config from '@/config';
 
@@ -29,7 +29,9 @@ const t = useTranslations(Astro.currentLocale);
       className
     ]}
   >
-    <IconEdit class="inline-block" />
+    <span class="inline-flex">
+      <FluentIcon name="edit" size={20} />
+    </span>
     <span>{t.post.editPage}</span>
   </a>
 )}

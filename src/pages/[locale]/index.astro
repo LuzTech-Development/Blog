@@ -1,6 +1,6 @@
 ---
+import FluentIcon from '@luztech-development/ui/astro/Icon';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import IconArrowRight from '@/assets/icons/IconArrowRight.svg';
 import Layout from '@/layouts/Layout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -45,17 +45,19 @@ const homePath = getRelativeLocaleUrl(locale, '');
           <div class="mt-6 flex flex-wrap gap-4">
             <LinkButton
               href={getRelativeLocaleUrl(locale, 'posts')}
-              class="rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20 hover:text-white"
+              data-ui-button="primary"
             >
               {t.home.allPosts}
-              <IconArrowRight class="inline-block" />
+              <span class="inline-flex">
+                <FluentIcon name="arrowRight" size={20} />
+              </span>
             </LinkButton>
             {socials.length > 0 && (
               <LinkButton
                 href={socials[0].url}
                 target="_blank"
                 rel="noreferrer"
-                class="rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10 hover:text-white"
+                data-ui-button="secondary"
               >
                 GitHub
               </LinkButton>
@@ -96,7 +98,9 @@ const homePath = getRelativeLocaleUrl(locale, '');
     <div class="my-8 text-center">
       <LinkButton href={getRelativeLocaleUrl(locale, 'posts')}>
         {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
+        <span class="inline-flex rtl:-rotate-180">
+          <FluentIcon name="arrowRight" size={20} />
+        </span>
       </LinkButton>
     </div>
   </main>

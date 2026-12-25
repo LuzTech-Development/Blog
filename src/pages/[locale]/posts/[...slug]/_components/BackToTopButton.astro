@@ -1,6 +1,6 @@
 ---
-import IconArrowLeft from '@/assets/icons/IconArrowLeft.svg';
-import IconArrowNarrowUp from '@/assets/icons/IconArrowNarrowUp.svg';
+import Button from '@luztech-development/ui/astro/Button';
+import FluentIcon from '@luztech-development/ui/astro/Icon';
 import { useTranslations } from '@/i18n';
 
 const t = useTranslations(Astro.currentLocale);
@@ -9,12 +9,12 @@ const t = useTranslations(Astro.currentLocale);
 <div
   id="btt-btn-container"
   class:list={[
-    'fixed inset-e-4 bottom-8 z-50',
+    'fixed inset-e-4 bottom-24 z-40 md:bottom-8',
     'md:sticky md:inset-e-auto md:float-end md:me-1',
     'translate-y-14 opacity-0 transition duration-500'
   ]}
 >
-  <button
+  <Button
     data-button="back-to-top"
     class:list={[
       'group bg-background relative px-2 py-1',
@@ -27,12 +27,16 @@ const t = useTranslations(Astro.currentLocale);
       id="progress-indicator"
       class="absolute inset-0 -z-10 block size-14 scale-110 rounded-full bg-transparent md:hidden md:h-8 md:rounded-md"
     ></span>
-    <IconArrowLeft class="inline-block rotate-90 md:hidden" />
+    <span class="inline-flex rotate-90 md:hidden">
+      <FluentIcon name="arrowLeft" size={20} />
+    </span>
     <span class="group-hover:text-accent sr-only text-sm md:not-sr-only">
-      <IconArrowNarrowUp class="inline-block size-4" />
+      <span class="inline-flex size-4 rotate-90">
+        <FluentIcon name="arrowLeft" size={16} />
+      </span>
       {t.post.backToTop}
     </span>
-  </button>
+  </Button>
 </div>
 
 <script is:inline data-astro-rerun>

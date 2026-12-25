@@ -19,13 +19,11 @@ import {
   LOCALES,
   LOCALE_URL_PATH,
   DEFAULT_LOCALE,
-  LOCALE_LABELS,
-  buildLocaleDetectorScript
+  LOCALE_LABELS
 } from '@/utils/locale';
 import config from '@/config';
 
 const defaultTarget = `/${LOCALE_URL_PATH[DEFAULT_LOCALE]}/404/`;
-const detectorScript = buildLocaleDetectorScript('404/');
 const title = `404 — ${config.site.title}`;
 
 const alternates = LOCALES.map(locale => ({
@@ -41,10 +39,19 @@ const alternates = LOCALES.map(locale => ({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
-    <meta http-equiv="refresh" content={`0; url=${defaultTarget}`} />
-    <script is:inline define:vars={{ detectorScript }}>
-      // eslint-disable-next-line no-eval -- executes a server-built inline IIFE for locale detection
-      eval(detectorScript);
+    <noscript>
+      <meta http-equiv="refresh" content={`0; url=${defaultTarget}`} />
+    </noscript>
+    <script>
+      import {
+        browserLocale,
+        localizedPath
+      } from '@luztech-development/ui/i18n';
+      import { languages } from '../../locale.config';
+      const path = '/404/';
+      location.replace(
+        localizedPath(languages, browserLocale(languages), path)
+      );
     </script>
   </head>
   <body>

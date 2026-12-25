@@ -1,3 +1,6 @@
+@layer theme, base, ui, components, utilities;
+@import '@luztech-development/ui/styles.css';
+@import '@luztech-development/ui-theme/theme.css';
 @import '@fontsource/space-grotesk/latin.css';
 @import 'tailwindcss';
 @import './theme.css';
@@ -24,7 +27,7 @@
   }
 
   body {
-    font-family: 'Space Grotesk', var(--font-space-grotesk), sans-serif;
+    font-family: var(--ui-font);
   }
 
   h1,
@@ -43,18 +46,26 @@
   @apply max-w-app mx-auto w-full px-4;
 }
 
-@utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
-}
-
 .hero-mesh {
   background:
-    radial-gradient(at 0% 0%, #00ff9d 0%, transparent 50%),
-    radial-gradient(at 100% 0%, #69dd96 0%, transparent 50%),
-    radial-gradient(at 0% 100%, #4665c3 0%, transparent 50%),
-    radial-gradient(at 100% 100%, #1f6fef 0%, transparent 50%), #1f6fef;
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--luz-ink) 75%, transparent),
+      transparent
+    ),
+    radial-gradient(at 0% 0%, var(--luz-mint) 0%, transparent 50%),
+    radial-gradient(at 100% 0%, var(--luz-jade) 0%, transparent 50%),
+    radial-gradient(at 0% 100%, var(--luz-slate) 0%, transparent 50%),
+    radial-gradient(at 100% 100%, var(--luz-blue) 0%, transparent 50%),
+    var(--luz-blue);
 }
 
 :target {
   scroll-margin-block: 1rem;
+}
+
+@media (max-width: 767px) {
+  body:has([data-ui-rail]) {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+  }
 }
