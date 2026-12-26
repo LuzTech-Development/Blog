@@ -158,6 +158,7 @@ const rssHref = getRelativeLocaleUrl(activeLocale, 'rss.xml').replace(
     </div>
     <slot />
     <script>
+      import '@/scripts/reading';
       import '@/scripts/theme';
     </script>
     <script is:inline data-astro-rerun>

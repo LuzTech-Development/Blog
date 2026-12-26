@@ -35,17 +35,17 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/types@8.72.0'
   - '@typescript-eslint/typescript-estree@8.72.0'
   - '@typescript-eslint/visitor-keys@8.72.0'
-  - '@luztech-development/ui@0.1.0'
-  - '@luztech-development/ui-theme@0.1.0'
-  - '@luztech-development/ui-build@0.1.0'
+  - '@luztech-development/ui@0.1.2'
+  - '@luztech-development/ui-theme@0.1.2'
+  - '@luztech-development/ui-build@0.1.2'
 
 # GitHub Packages sometimes omits optional peers in abbreviated metadata.
 packageExtensions:
-  '@luztech-development/ui@0.1.0':
+  '@luztech-development/ui@0.1.2':
     peerDependenciesMeta:
       react:
         optional: true
-  '@luztech-development/ui-build@0.1.0':
+  '@luztech-development/ui-build@0.1.2':
     peerDependenciesMeta:
       vite:
         optional: true

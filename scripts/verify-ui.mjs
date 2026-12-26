@@ -25,6 +25,13 @@ try {
     const page = await browser.newPage({
       locale: 'pt-BR',
       viewport: { width, height: 830 },
+      hasTouch: mobile,
+      ...(mobile
+        ? {
+            userAgent:
+              'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'
+          }
+        : {}),
       colorScheme: mobile ? 'dark' : 'light'
     });
     page.setDefaultTimeout(10000);
@@ -34,6 +41,39 @@ try {
     await page.goto(origin);
     await page.waitForURL(origin + '/pt-br/');
     await page.waitForSelector('[data-ui-card]');
+    if (mobile) {
+      const summary = page.locator('footer lt-install summary');
+      await summary.tap();
+      await page.locator('footer lt-install details p').waitFor();
+      assert.ok(
+        await page.evaluate(() => document.body.scrollWidth <= innerWidth)
+      );
+      await summary.tap();
+    }
+    const install = page.locator('footer lt-install button');
+    await page.evaluate(() => {
+      window.dispatchEvent(
+        Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+          prompt: async () => {
+            document.body.dataset.installRequested = 'true';
+          }
+        })
+      );
+    });
+    await install.waitFor();
+    assert.equal(
+      await install.getAttribute('aria-label'),
+      'Instalar aplicativo'
+    );
+    assert.equal(await install.getAttribute('title'), 'Instalar aplicativo');
+    assert.equal((await install.textContent()).trim(), '');
+    assert.equal(await install.locator('svg[aria-hidden="true"]').count(), 1);
+    await install.click();
+    assert.equal(
+      await page.locator('body').getAttribute('data-install-requested'),
+      'true'
+    );
+    assert.ok(await install.isHidden());
     const nav = page.locator('[data-ui-rail]');
     assert.equal(
       await nav.evaluate(el => getComputedStyle(el).position),
@@ -76,8 +116,68 @@ try {
       await page.evaluate(() => localStorage.getItem('preferred-locale')),
       'en-us'
     );
+    assert.equal(
+      await page
+        .locator('footer lt-install summary')
+        .getAttribute('aria-label'),
+      'Install app'
+    );
     await nav.locator('a[href*="/posts"]').click();
-    await page.locator('[data-ui-card] a').first().click();
+    await page
+      .locator('a[href="/en-us/posts/stargazed-container2wasm/"]')
+      .first()
+      .click();
+    await page.waitForSelector('#article .copy-code');
+    const blocks = page.locator('#article pre code');
+    const buttons = page.locator('#article .copy-code');
+    assert.ok((await blocks.count()) > 1);
+    assert.equal(await buttons.count(), await blocks.count());
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: async text => {
+            document.body.dataset.copied = text;
+          }
+        }
+      });
+    });
+    await buttons.first().click();
+    assert.equal(
+      await page.locator('body').getAttribute('data-copied'),
+      await blocks.first().textContent()
+    );
+    const trigger = page.locator('#article figure img').first();
+    if (mobile) await trigger.tap();
+    else await trigger.press('Enter');
+    const preview = page.locator('dialog[open] img');
+    await preview.waitFor();
+    await preview.evaluate(img => img.decode());
+    const before = await preview.evaluate(img => img.width);
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    assert.ok((await preview.evaluate(img => img.width)) > before);
+    if (mobile) {
+      await page.locator('.image-viewport').evaluate(el => {
+        for (const [type, x] of [
+          ['touchstart', 90],
+          ['touchmove', 180]
+        ]) {
+          el.dispatchEvent(
+            new TouchEvent(type, {
+              cancelable: true,
+              touches: [0, x].map(
+                (clientX, identifier) =>
+                  new Touch({ identifier, target: el, clientX, clientY: 100 })
+              )
+            })
+          );
+        }
+      });
+      assert.ok((await preview.evaluate(img => img.width)) > before * 2);
+    }
+    await page.keyboard.press('Escape');
+    await preview.waitFor({ state: 'hidden' });
+    assert.ok(await trigger.evaluate(img => document.activeElement === img));
     await page.waitForSelector('[property="article:published_time"]', {
       state: 'attached'
     });

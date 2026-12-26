@@ -7,7 +7,7 @@
     "height": 512,
     "license": "https://github.com/LuzTech-Development/UI/blob/main/TRADEMARKS.md",
     "destination": "node_modules/.cache/ui-build/2e3041f870a5144864ee56e666316f66b2466d65d1024ebdbd34ae6d459c17b1",
-    "revision": "\"85814243\""
+    "revision": "\"78468120\""
   },
   "background": {
     "url": "https://ui.luztech.dev.br/background.png",
@@ -17,26 +17,26 @@
     "height": 1024,
     "license": "https://github.com/LuzTech-Development/UI/blob/main/TRADEMARKS.md",
     "destination": "node_modules/.cache/ui-build/1ff43e9937efb5cb1c3254fe3b7075fd03e282925be1d30ca27cbbea7ec378fc",
-    "revision": "\"85814243\""
+    "revision": "\"78468120\""
   },
   "icons/blog/64x/inverted/color.png": {
     "url": "https://ui.luztech.dev.br/icons/blog/64x/inverted/color.png",
-    "sha256": "a41359fb01df3fdbd0a9867caa3b7c6d05bcde1451923ef4f5a3b23b81134aaa",
+    "sha256": "0e7361bc5ca056b125172864fe1739d6a696f9aa7f374d4054b2ab5aa4404f11",
     "mime": "image/png",
     "width": 64,
     "height": 64,
     "license": "https://github.com/LuzTech-Development/UI/blob/main/TRADEMARKS.md",
-    "destination": "node_modules/.cache/ui-build/a41359fb01df3fdbd0a9867caa3b7c6d05bcde1451923ef4f5a3b23b81134aaa",
-    "revision": "\"85814243\""
+    "destination": "node_modules/.cache/ui-build/0e7361bc5ca056b125172864fe1739d6a696f9aa7f374d4054b2ab5aa4404f11",
+    "revision": "\"78468120\""
   },
   "icons/blog/128x/inverted/color.png": {
     "url": "https://ui.luztech.dev.br/icons/blog/128x/inverted/color.png",
-    "sha256": "ecf3f8a6bd6534d6295407f2cbee527e138138a987c75c8c3c6e9eb3a4abcd36",
+    "sha256": "c388d2b790f74ab120f5fe26a25e059cbd10235ff6f363bd694b55d5c58e5c74",
     "mime": "image/png",
     "width": 128,
     "height": 128,
     "license": "https://github.com/LuzTech-Development/UI/blob/main/TRADEMARKS.md",
-    "destination": "node_modules/.cache/ui-build/ecf3f8a6bd6534d6295407f2cbee527e138138a987c75c8c3c6e9eb3a4abcd36",
-    "revision": "\"85814243\""
+    "destination": "node_modules/.cache/ui-build/c388d2b790f74ab120f5fe26a25e059cbd10235ff6f363bd694b55d5c58e5c74",
+    "revision": "\"78468120\""
   }
 }

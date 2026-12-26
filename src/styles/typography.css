@@ -119,3 +119,42 @@
     }
   }
 }
+
+[data-zoom-ready] {
+  cursor: zoom-in;
+}
+html:has(.image-preview[open]) {
+  overflow: hidden;
+}
+.image-preview[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem;
+  background: transparent;
+  color: white;
+}
+.image-preview::backdrop {
+  background: rgb(0 0 0 / 88%);
+}
+.image-preview button:disabled {
+  opacity: 0.4;
+}
+.image-viewport {
+  overflow: auto;
+  display: flex;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+}
+.image-viewport img {
+  margin: auto;
+  flex: none;
+  max-width: none;
+  align-self: flex-start;
+}
