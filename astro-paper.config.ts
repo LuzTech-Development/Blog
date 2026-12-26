@@ -1,9 +1,10 @@
+import site from './site.config';
 import { defineAstroPaperConfig } from './src/types/config';
 
 export default defineAstroPaperConfig({
   site: {
-    url: 'https://blog.luztech.dev.br',
-    title: 'LuzTech Blog',
+    url: site.origin,
+    title: site.name,
     description:
       'Official LuzTech technical blog — engineering articles, tutorials and insights.',
     author: 'LuzTech Development',

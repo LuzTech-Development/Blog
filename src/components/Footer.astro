@@ -1,4 +1,5 @@
 ---
+import InstallPrompt from '@luztech-development/ui/astro/InstallPrompt';
 import type { HTMLAttributes } from 'astro/types';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import IconRss from '@/assets/icons/IconRss.svg';
@@ -46,6 +47,10 @@ const siteTitle = 'LuzTech Landing Page';
         <span class="sr-only">{siteTitle}</span>
       </LinkButton>
       <Socials />
+      <InstallPrompt
+        locale={locale}
+        class="text-accent text-sm font-semibold"
+      />
       <LinkButton
         href={rssHref}
         class="p-2 hover:rotate-6 sm:p-1"

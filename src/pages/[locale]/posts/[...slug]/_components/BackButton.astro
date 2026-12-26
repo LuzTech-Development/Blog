@@ -1,5 +1,5 @@
 ---
-import IconChevronLeft from '@/assets/icons/IconChevronLeft.svg';
+import FluentIcon from '@luztech-development/ui/astro/Icon';
 import LinkButton from '@/components/LinkButton.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { useTranslations } from '@/i18n';
@@ -16,7 +16,9 @@ const t = useTranslations(locale);
       href={getRelativeLocaleUrl(locale, '')}
       class="focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2"
     >
-      <IconChevronLeft class="inline-block size-6 rtl:rotate-180" />
+      <span class="inline-flex size-6 rtl:rotate-180">
+        <FluentIcon name="arrowLeft" size={20} />
+      </span>
       <span>{t.post.goBack}</span>
     </LinkButton>
   </div>

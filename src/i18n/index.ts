@@ -1,5 +1,5 @@
 import type { UIStrings } from './types';
-import { DEFAULT_LOCALE } from '@/utils/locale';
+import { DEFAULT_LOCALE, resolveLocale } from '@/utils/locale';
 
 export { tplStr } from './format';
 
@@ -17,5 +17,5 @@ for (const [path, mod] of Object.entries(modules)) {
 export function useTranslations(
   locale: string | undefined = DEFAULT_LOCALE
 ): UIStrings {
-  return translations[locale] ?? translations[DEFAULT_LOCALE];
+  return translations[resolveLocale(locale)];
 }

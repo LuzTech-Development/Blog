@@ -22,27 +22,49 @@ Official LuzTech technical blog — engineering articles, tutorials and insights
 - [Astro](https://astro.build/)
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
+- [LuzTech UI, UI Theme and UI Build](https://github.com/LuzTech-Development/UI/blob/main/docs/packages.md)
 - [AstroPaper](https://github.com/satnaing/astro-paper)
 - [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk)
 
 ## Getting started
 
+Use Node 24 and pnpm 12.29.0. The project pins the three private UI packages to the same version.
+Authenticate with GitHub Packages using `npm login --scope=@luztech-development --registry=https://npm.pkg.github.com --auth-type=legacy`
+and a token with `read:packages`. Keep credentials in your user profile, outside this repository.
+
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 pnpm build
 pnpm preview
 ```
+
+## Shared design and metadata
+
+The Astro controls and Fluent icons come from `@luztech-development/ui`. The shared
+`ui-theme` palette drives dark mode and UI’s neutral light theme follows the same
+system preference and saved choice. Locale routes and explicit choices use
+`locale.config.ts`. The language link uses the UI behavior adapter on each active
+body so it can save the selection before Astro handles the click.
+
+`site.config.ts` configures the UI Build website preset, including adaptive icons,
+the manifest, hreflang links, sitemap and robots.txt. The blog keeps its article
+artwork, structured data, RSS feeds and Pagefind index. Update the Blog icon
+catalog with `pnpm exec ui-build assets:update site.config.ts` and review the
+hashes and origins in `assets.lock.json` before committing.
+
+Run `pnpm exec vp test run` for unit tests. After `pnpm build`, install the local
+browser with `pnpm exec playwright install --only-shell chromium` and run
+`pnpm verify:ui` to exercise mobile and desktop navigation, theme switching,
+locale persistence, article metadata and RSS.
 
 ## Deployment
 
 The blog deploys to **Azure Static Web Apps** via
 `.github/workflows/azure-static-web-apps.yml`. The workflow has a single job:
 
-- **Build and Deploy** — runs on push to `main` (and on manual
-  `workflow_dispatch`). Installs dependencies, runs `pnpm run build`
-  (which includes `astro check`, `astro build`, and Pagefind indexing),
-  then uploads `dist/` to the production environment.
+- Pull requests and pushes to `main` run the tests, production build and Chromium checks.
+- The deploy step uploads `dist/` only from `main` on a push or manual run.
 
 Runtime headers, cache policy, MIME types for Pagefind's binary index files,
 and the locale-aware 404 fallback live in [`staticwebapp.config.json`](./staticwebapp.config.json).
@@ -50,7 +72,9 @@ The root `/404.html`, `/rss.xml`, and `/` are all locale-detecting redirects
 (see `src/pages/{404.astro,index.astro,rss.xml.ts}`) so users always land on
 the `pt-BR` or `en-US` variant of the page they were looking for.
 
-The workflow expects one repository secret:
+The install step uses `GITHUB_TOKEN` with package read access, or the repository
+secret `NPM_TOKEN` if the UI packages need a separate credential. Only the deploy
+step receives the Azure secret.
 
 - `AZURE_STATIC_WEB_APPS_API_TOKEN` — the deployment token from the
   Static Web App resource in the Azure Portal.

@@ -5,17 +5,21 @@ allowBuilds:
 overrides:
   '@napi-rs/wasm-runtime@1.2.4>@emnapi/runtime': 1.11.3
   brace-expansion: 5.0.12
+  'css-select@6>domutils': 4.1.0
   css-what: 8.1.0
+  parse5: 8.1.1
+  semver: 7.8.6
   fflate: 0.7.5
   'minimatch@10': 11.0.12
-  postcss-selector-parser: 7.1.6
+  postcss-selector-parser: 7.1.8
   source-map-js: 1.2.2
   vite@*: 'catalog:'
 
 minimumReleaseAgeExclude:
+  - '@astrojs/vite-plugin-astro@0.1.6'
   - brace-expansion@5.0.12
   - fflate@0.7.5
-  - postcss-selector-parser@7.1.6
+  - postcss-selector-parser@7.1.8
   - source-map-js@1.2.2
   - '@shikijs/core@4.5.0'
   - '@shikijs/primitive@4.5.0'
@@ -31,8 +35,21 @@ minimumReleaseAgeExclude:
   - '@typescript-eslint/types@8.72.0'
   - '@typescript-eslint/typescript-estree@8.72.0'
   - '@typescript-eslint/visitor-keys@8.72.0'
-  - '@astrojs/sitemap@3.7.8'
-  - '@astrojs/vite-plugin-astro@0.1.6'
+  - '@luztech-development/ui@0.1.0'
+  - '@luztech-development/ui-theme@0.1.0'
+  - '@luztech-development/ui-build@0.1.0'
+
+# GitHub Packages sometimes omits optional peers in abbreviated metadata.
+packageExtensions:
+  '@luztech-development/ui@0.1.0':
+    peerDependenciesMeta:
+      react:
+        optional: true
+  '@luztech-development/ui-build@0.1.0':
+    peerDependenciesMeta:
+      vite:
+        optional: true
+
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
   vite-plus: 1.10.0

@@ -1,4 +1,5 @@
 ---
+import PostCard from '@luztech-development/ui/astro/Card';
 import type { CollectionEntry } from 'astro:content';
 import { getPostUrl } from '@/utils/getPostPaths';
 import { getPostAuthor } from '@/utils/getUniqueAuthors';
@@ -19,26 +20,28 @@ const author = getPostAuthor(post);
 ---
 
 <li class="my-6">
-  <a
-    href={getPostUrl(id, filePath, Astro.currentLocale ?? config.site.lang)}
-    class:list={[
-      'text-accent inline-block text-lg font-medium',
-      'decoration-dashed underline-offset-4 hover:underline',
-      'focus-visible:no-underline focus-visible:underline-offset-0'
-    ]}
-  >
-    <Heading transition:name={toTransitionName(title)}>{title}</Heading>
-  </a>
-  <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-    <Datetime {...props} />
-    {author && (
-      <AuthorLink
-        slug={author.slug}
-        name={author.name}
-        email={author.email}
-        size="sm"
-      />
-    )}
-  </div>
-  <p>{description}</p>
+  <PostCard class="space-y-2 text-base">
+    <a
+      href={getPostUrl(id, filePath, Astro.currentLocale ?? config.site.lang)}
+      class:list={[
+        'text-accent inline-block text-lg font-medium',
+        'decoration-dashed underline-offset-4 hover:underline',
+        'focus-visible:no-underline focus-visible:underline-offset-0'
+      ]}
+    >
+      <Heading transition:name={toTransitionName(title)}>{title}</Heading>
+    </a>
+    <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <Datetime {...props} />
+      {author && (
+        <AuthorLink
+          slug={author.slug}
+          name={author.name}
+          email={author.email}
+          size="sm"
+        />
+      )}
+    </div>
+    <p>{description}</p>
+  </PostCard>
 </li>

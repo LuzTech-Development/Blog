@@ -46,11 +46,15 @@ const structuredData = {
 };
 ---
 
-<Layout {title} {description} {ogImage} {ogImageAlt} {canonicalURL}>
+<Layout
+  type="article"
+  {title}
+  {description}
+  {ogImage}
+  {ogImageAlt}
+  {canonicalURL}
+>
   <Fragment slot="head">
-    <!-- Override og:type for article pages -->
-    <meta property="og:type" content="article" />
-
     {pubDatetime && (
       <meta
         property="article:published_time"

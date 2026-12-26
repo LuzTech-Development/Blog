@@ -19,13 +19,11 @@ import {
   LOCALES,
   LOCALE_URL_PATH,
   DEFAULT_LOCALE,
-  LOCALE_LABELS,
-  buildLocaleDetectorScript
+  LOCALE_LABELS
 } from '@/utils/locale';
 import config from '@/config';
 
 const defaultTarget = `/${LOCALE_URL_PATH[DEFAULT_LOCALE]}/rss.xml`;
-const detectorScript = buildLocaleDetectorScript('rss.xml');
 const title = `${config.site.title} — RSS`;
 
 const alternates = LOCALES.map(locale => ({
@@ -48,10 +46,8 @@ ${alternates
   )
   .join('\n')}
     <link rel="alternate" type="application/rss+xml" hreflang="x-default" href="${defaultTarget}" title="${title}" />
-    <meta http-equiv="refresh" content="0; url=${defaultTarget}" />
-    <script>
-      ${detectorScript}
-    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=${defaultTarget}" /></noscript>
+    <script>location.replace('/?feed=rss');</script>
   </head>
   <body>
     <noscript>

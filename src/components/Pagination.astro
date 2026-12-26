@@ -1,8 +1,7 @@
 ---
+import FluentIcon from '@luztech-development/ui/astro/Icon';
 import type { Page } from 'astro';
 import type { CollectionEntry } from 'astro:content';
-import IconArrowLeft from '@/assets/icons/IconArrowLeft.svg';
-import IconArrowRight from '@/assets/icons/IconArrowRight.svg';
 import LinkButton from './LinkButton.astro';
 import { useTranslations } from '@/i18n';
 
@@ -27,7 +26,9 @@ const t = useTranslations(Astro.currentLocale);
       class:list={['select-none', { 'opacity-50': !page.url.prev }]}
       aria-label={t.a11y.goToPreviousPage}
     >
-      <IconArrowLeft class="inline-block rtl:rotate-180" />
+      <span class="inline-flex rtl:rotate-180">
+        <FluentIcon name="arrowLeft" size={20} />
+      </span>
       {t.pagination.prev}
     </LinkButton>
     {page.currentPage} / {page.lastPage}
@@ -38,7 +39,9 @@ const t = useTranslations(Astro.currentLocale);
       aria-label={t.a11y.goToNextPage}
     >
       {t.pagination.next}
-      <IconArrowRight class="inline-block rtl:rotate-180" />
+      <span class="inline-flex rtl:rotate-180">
+        <FluentIcon name="arrowRight" size={20} />
+      </span>
     </LinkButton>
   </nav>
 )}
