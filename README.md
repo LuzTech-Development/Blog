@@ -12,6 +12,7 @@ Official LuzTech technical blog — engineering articles, tutorials and insights
 - AstroPaper v6-based blog foundation adapted for LuzTech
 - Markdown and MDX content support
 - Tag pages, archives, pagination, and static search with Pagefind
+- Accessible image previews with pinch, click and keyboard zoom. Code blocks include a copy button after direct loads and internal navigation.
 - RSS feed, sitemap, SEO metadata, and automatic Open Graph images
 - Light and dark mode with LuzTech accent colors
 - Space Grotesk typography and LuzTech mesh-gradient hero styling
